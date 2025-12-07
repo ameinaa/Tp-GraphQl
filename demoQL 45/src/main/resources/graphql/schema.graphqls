@@ -1,0 +1,93 @@
+type Author {
+  idA: ID!
+  name: String!
+  age: Int
+  nationality: String
+  books: [Book!]
+}
+
+type Category {
+  idC: ID!
+  categoryName: String!
+  parentCategory: Category
+  subCategories: [Category!]
+  books: [Book!]
+}
+
+type Book {
+  idBook: ID!
+  title: String!
+  publicationYear: Int
+  language: String
+  nbPages: Int
+  category: Category
+  author: Author
+}
+
+type PageInfo {
+  totalItems: Int!
+  itemsLeft: Int!
+  hasMore: Boolean!
+  pageNumber: Int!
+  pageSize: Int!
+}
+
+type BookPage {
+  list: [Book!]!
+  pageInfo: PageInfo!
+}
+
+union SearchResult = Book | Author | Category
+
+type SearchPage {
+  list: [SearchResult!]!
+  pageInfo: PageInfo!
+}
+
+input BookInput {
+  title: String!
+  publicationYear: Int
+  language: String
+  nbPages: Int
+  idCategory: ID!
+  idAuthor: ID!
+}
+
+enum SearchType {
+  BOOK
+  AUTHOR
+  CATEGORY
+  ALL
+}
+
+type Query {
+  books(
+    page: Int = 0
+    size: Int = 10
+    publicationYear: Int
+    language: String
+    idCategory: ID
+    recursive: Boolean = false
+  ): BookPage!
+  
+  booksByAuthor(idAuthor: ID!): [Book!]!
+  
+  search(
+    keyword: String!
+    type: SearchType = ALL
+    page: Int = 0
+    size: Int = 10
+  ): SearchPage!
+  
+  author(idA: ID!): Author
+  book(idBook: ID!): Book
+  category(idC: ID!): Category
+  
+  authors(page: Int = 0, size: Int = 10): [Author!]!
+  categories(parentOnly: Boolean = false): [Category!]!
+}
+
+type Mutation {
+  addBook(book: BookInput!): Book!
+  deleteAuthor(idA: ID!): Boolean!
+}
