@@ -1,35 +1,42 @@
--- ============= CATÉGORIES =============
-INSERT INTO category (category_name, parent_category_id) VALUES ('Detective', NULL);
-INSERT INTO category (category_name, parent_category_id) VALUES ('Fantasy', NULL);
-INSERT INTO category (category_name, parent_category_id) VALUES ('Dystopian', NULL);
+-- ============================================
+-- CATEGORIES (20 catégories)
+-- ============================================
 
--- Sous-catégories de Detective (idC = 1)
-INSERT INTO category (category_name, parent_category_id) VALUES ('Classic Detective', 1);
-INSERT INTO category (category_name, parent_category_id) VALUES ('Modern Detective', 1);
+INSERT INTO category (category_name, parent_category_id)
+SELECT
+  CONCAT('Category ', X),
+  NULL
+FROM SYSTEM_RANGE(1, 20);
 
--- Sous-catégories de Fantasy (idC = 2)
-INSERT INTO category (category_name, parent_category_id) VALUES ('Epic Fantasy', 2);
-INSERT INTO category (category_name, parent_category_id) VALUES ('Urban Fantasy', 2);
-INSERT INTO category (category_name, parent_category_id) VALUES ('Dark Fantasy', 2);
+-- ============================================
+-- AUTEURS (70 auteurs)
+-- ============================================
 
--- Sous-catégories de Dystopian (idC = 3)
-INSERT INTO category (category_name, parent_category_id) VALUES ('Post-Apocalyptic', 3);
-INSERT INTO category (category_name, parent_category_id) VALUES ('Totalitarian', 3);
+INSERT INTO author (name, age, nationality)
+SELECT
+  CONCAT('Author ', X),
+  25 + MOD(X, 50),
+  CASE 
+    WHEN MOD(X, 3) = 0 THEN 'Algerian'
+    WHEN MOD(X, 3) = 1 THEN 'French'
+    ELSE 'Canadian'
+  END
+FROM SYSTEM_RANGE(1, 70);
 
--- ============= AUTEURS =============
-INSERT INTO author (name, age, nationality) VALUES ('Agatha Christie', 96, 'British');
-INSERT INTO author (name, age, nationality) VALUES ('J.K. Rowling', 59, 'British');
-INSERT INTO author (name, age, nationality) VALUES ('George Orwell', 46, 'British');
-
--- ============= LIVRES =============
-INSERT INTO book (title, publication_year, language, nb_pages, category_id, author_id)
-VALUES ('Murder on the Orient Express', 1934, 'English', 256, 4, 1);
-
-INSERT INTO book (title, publication_year, language, nb_pages, category_id, author_id)
-VALUES ('And Then There Were None', 1939, 'English', 272, 4, 1);
-
-INSERT INTO book (title, publication_year, language, nb_pages, category_id, author_id)
-VALUES ('Harry Potter and the Philosopher''s Stone', 1997, 'English', 309, 6, 2);
+-- ============================================
+-- LIVRES (170 livres)
+-- ============================================
 
 INSERT INTO book (title, publication_year, language, nb_pages, category_id, author_id)
-VALUES ('1984', 1949, 'English', 328, 10, 3);
+SELECT
+  CONCAT('Book ', X),
+  1990 + MOD(X, 35),
+  CASE 
+    WHEN MOD(X, 3) = 0 THEN 'English'
+    WHEN MOD(X, 3) = 1 THEN 'French'
+    ELSE 'Arabic'
+  END,
+  100 + MOD(X, 400),
+  CAST(FLOOR(RANDOM() * 20 + 1) AS INT),  -- FK: category_id
+  CAST(FLOOR(RANDOM() * 70 + 1) AS INT)   -- FK: author_id
+FROM SYSTEM_RANGE(1, 170);
