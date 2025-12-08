@@ -1,0 +1,7 @@
+type Author {
+  idA: ID!
+  name: String!
+  age: Int
+  nationality: String
+  books: [Book!]
+}
